@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملف الإنجاز الإلكتروني لمعلمة الموهوبات | الثانوية الثانية بالمخواة</title>
+    
+    <!-- استدعاء خط Cairo و Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات الألوان والخطوط المخصصة في Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            darkBlue: '#0B1F3A',
+                            navy: '#102A4C',
+                            purple: '#4A1D6E',
+                            violet: '#6B2D9B',
+                            turquoise: '#008B9E',
+                            cyan: '#00B4D8',
+                            green: '#0F766E',
+                            emerald: '#10B981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات مخصصة لتعزيز الجمالية البصرية والتدرجات اللونية */
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* خلفية القسم العلوي بتدرج الألوان المطلوبة */
+        .hero-gradient {
+            background: linear-gradient(135deg, #0B1F3A 0%, #102A4C 35%, #4A1D6E 75%, #008B9E 100%);
+            position: relative;
+        }
+
+        /* شبكة زخرفية خفيفة في الخلفية */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* تأثير البطاقة الزجاجية للمقدمة */
+        .glass-intro {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 20px 40px -15px rgba(11, 31, 58, 0.45);
+        }
+
+        /* حركة التحويم الهادئة لبطاقات الأقسام */
+        .folder-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                        border-color 0.35s ease;
+        }
+
+        .folder-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -10px rgba(11, 31, 58, 0.12), 0 8px 16px -6px rgba(74, 29, 110, 0.08);
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #102A4C, #6B2D9B, #008B9E);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-turquoise selection:text-white">
+
+    <!-- القسم العلوي (Hero Section) -->
+    <header class="hero-gradient text-white pb-20 pt-8 md:pt-12 rounded-b-[2.5rem] md:rounded-b-[4rem] shadow-2xl overflow-hidden">
+        <!-- نمط زخرفي وإضاءات ناعمة في الخلفية -->
+        <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-cyan/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-24 w-80 h-80 bg-brand-emerald/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- شريط علوي تعريفي بالجهة التعليمية -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/15">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-cyan to-brand-emerald flex items-center justify-center shadow-lg">
+                        <!-- أيقونة جوهرة / إبداع -->
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm text-cyan-200 font-semibold">وزارة التعليم — المملكة العربية السعودية</p>
+                        <p class="text-sm sm:text-base font-bold text-white">الإدارة العامة للتعليم بمنطقة الباحة</p>
+                    </div>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-emerald-200">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-emerald animate-pulse"></span>
+                    <span>الثانوية الثانية (مسارات) بالمخواة</span>
+                </div>
+            </div>
+
+            <!-- العنوان الرئيسي والفرعي -->
+            <div class="text-center max-w-4xl mx-auto mt-10 md:mt-14">
+                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-4">
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs sm:text-sm font-bold tracking-wide rounded-full bg-gradient-to-r from-brand-turquoise/30 to-brand-violet/40 border border-cyan-300/30 text-cyan-100 shadow-sm">
+                        <svg class="w-4 h-4 text-cyan-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        </svg>
+                        <span>منصة التوثيق الرقمي والتميز</span>
+                    </span>
+
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs sm:text-sm font-bold tracking-wide rounded-full bg-gradient-to-r from-brand-navy/60 to-brand-turquoise/35 border border-cyan-200/25 text-cyan-100 shadow-sm">
+                        <svg class="w-4 h-4 text-cyan-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>23 عامًا من العطاء</span>
+                    </span>
+
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs sm:text-sm font-bold tracking-wide rounded-full bg-gradient-to-r from-brand-violet/45 to-brand-emerald/35 border border-emerald-200/30 text-emerald-100 shadow-sm">
+                        <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                        <span>15 عامًا من الشغف برعاية الموهوبات</span>
+                    </span>
+                </div>
+                
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-white drop-shadow-sm">
+                    السجل الشامل لمعلمة الموهوبات
+                </h1>
+                
+                <p class="mt-4 text-base sm:text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-cyan-200 via-white to-emerald-200">
+                    أ/ أميره إبراهيم العُمري
+                </p>
+            </div>
+
+            <!-- البطاقة التعريفية بالمقدمة الحرفية المطلوبة -->
+            <div class="max-w-4xl mx-auto mt-8 md:mt-10">
+                <div class="glass-intro rounded-3xl p-6 sm:p-8 md:p-10 relative">
+                    <!-- علامة اقتباس زخرفية -->
+                    <div class="absolute -top-4 right-8 w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-cyan to-brand-emerald flex items-center justify-center shadow-lg">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+
+                    <p class="text-base sm:text-lg md:text-xl leading-loose text-slate-50 font-medium text-justify sm:text-center">
+                        "ثمرة 23 عامًا من العطاء في ميدان التعليم، منها 15 عامًا من الشغف برعاية الموهوبات بالثانوية الثانية بالمخواة، تتجسد في منصة رقمية متكاملة توثق مسيرة من الخطط والبرامج والمبادرات النوعية، وتنطلق من إيمان راسخ بأن كل موهبة تحمل في طياتها بذرة إبداع، تستحق الاكتشاف والرعاية والتمكين؛ لصناعة بيئة ملهمة، وبناء جيل مبدع وطموح، يسهم بعلمه وإبداعه في خدمة دينه ووطنه وصناعة المستقبل."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي: شبكة الأقسام الـ 16 -->
+    <main id="sections-grid" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 relative z-10 pb-20">
+
+        <!-- شبكة البطاقات الـ 16 -->
+        <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- يتم حقن البطاقات الـ 16 هنا بدقة وترتيب تام -->
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer class="bg-brand-darkBlue text-white rounded-t-[2.5rem] pt-12 pb-8 relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-l from-brand-emerald via-brand-cyan to-brand-violet"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10 text-center md:text-right">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-white">
+                        ملف الإنجاز الإلكتروني لمعلمة الموهوبات
+                    </h3>
+                    <p class="text-cyan-200 font-semibold mt-1 text-sm sm:text-base">
+                        الثانوية الثانية (مسارات) بالمخواة — الإدارة العامة للتعليم بمنطقة الباحة
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="https://drive.google.com/drive/folders/1c78cLrOOnkXXtDYEft0px9DY4S6EGqEp?usp=sharing" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/10 hover:bg-brand-turquoise text-white font-bold text-sm border border-white/15 transition-all">
+                        <span>المجلد الرئيسي في Drive</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                    </a>
+                    <button type="button" 
+                            onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                            class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-brand-purple/60 hover:bg-brand-violet text-white font-bold text-sm border border-white/15 transition-all">
+                        <span>العودة للأعلى</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-300">
+                <p>جميع الحقوق محفوظة — رعاية الموهوبات بالثانوية الثانية (مسارات) بالمخواة</p>
+                <p class="text-emerald-300 font-semibold">نكتشف الموهبة • نرعى الإبداع • نصنع المستقبل</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- البيانات والمنطق التفاعلي للصفحة -->
+    <script>
+        /**
+         * مصفوفة المجلدات الـ 16 مرتبة بدقة بنفس الترتيب المرقم وأسماء المجلدات الحرفية والروابط المباشرة
+         */
+        const portfolioFolders = [
+            {
+                number: 1,
+                title: "1السيرة الذاتية",
+                summary: "توثيق المسيرة المهنية والأكاديمية، الخبرات التربوية الممتدة لـ 23 عامًا، الدورات التدريبية والشهادات المعتمدة في مجال رعاية الموهوبات.",
+                url: "https://drive.google.com/drive/folders/1vjTxEQoYm8wpU-6wXm_lTLLGLG3fiDQg",
+                category: "planning",
+                theme: "darkBlue"
+            },
+            {
+                number: 2,
+                title: "2رعاية الموهوبين",
+                summary: "الإطار التنظيمي والمفاهيمي لرعاية الموهوبات، الرؤية والرسالة والأهداف الاستراتيجية لتمكين الطالبات الموهوبات في البيئة المدرسية.",
+                url: "https://drive.google.com/drive/folders/1xWG-Ub_LfTrwIsIF2HuXiWOPhcHkILOs",
+                category: "planning",
+                theme: "purple"
+            },
+            {
+                number: 3,
+                title: "3الخطة",
+                summary: "الخطة التشغيلية والزمنية لبرامج وأنشطة رعاية الموهوبات خلال العام الدراسي، وتوزيع المهام والمبادرات وفق مستهدفات وزارة التعليم.",
+                url: "https://drive.google.com/drive/folders/1cH5ezqK-eJg1uPS-NAwqr3z912P2lw7J",
+                category: "planning",
+                theme: "turquoise"
+            },
+            {
+                number: 4,
+                title: "4لجنة دعم الموهوبات داخل المدرسة",
+                summary: "قرارات تشكيل لجنة دعم ورعاية الموهوبات بالمدرسة، محاضر الاجتماعات الدورية، وتكامل الأدوار لدعم الطالبات الموهوبات.",
+                url: "https://drive.google.com/drive/folders/1SZfw03HoU3JV1eviShzkaUQxbKJdeA8c",
+                category: "planning",
+                theme: "green"
+            },
+            {
+                number: 5,
+                title: "5الطالبات الموهوبات",
+                summary: "قاعدة بيانات وسجلات الطالبات الموهوبات والمجتازات لمقياس موهبة بالثانوية الثانية بالمخواة، وتصنيف مجالات موهبتهن.",
+                url: "https://drive.google.com/drive/folders/1EYTFD9Nkf8D0dkJCxpUBo-9oCDhJJ9Vq",
+                category: "planning",
+                theme: "darkBlue"
+            },
+            {
+                number: 6,
+                title: "6 البرامج والمسابقات العلمية التابعة للإدارة العامة لبرامج الموهوبين",
+                summary: "توثيق المشاركات والترشيحات في الأولمبيادات والمسابقات العلمية الوطنية والوزارية مثل إبداع، كانجارو، وبيبراس.",
+                url: "https://drive.google.com/drive/folders/1DgPaDNtmI3mrg7q5vq5fji6j8vrgnhCT",
+                category: "programs",
+                theme: "purple"
+            },
+            {
+                number: 7,
+                title: "7تقارير البرامج الاثرائية المقدمة للطالبات",
+                summary: "تقارير تنفيذ البرامج الإثرائية والورش التدريبية الموجهة لتنمية مهارات التفكير الإبداعي والبحث العلمي لدى الطالبات.",
+                url: "https://drive.google.com/drive/folders/13RyJ6axJR4a-PTLqoTsj9vgY3hBhYGxC",
+                category: "programs",
+                theme: "turquoise"
+            },
+            {
+                number: 8,
+                title: "8البرامج المقدمة لوليات الامر",
+                summary: "اللقاءات التوعوية والورش الإرشادية المقدمة لأمهات الطالبات لتعزيز الشراكة الأسرية في اكتشاف ورعاية الموهبة.",
+                url: "https://drive.google.com/drive/folders/1-kCup9J4Ha3Q7KKgmTgWcINq8K_FLMBj",
+                category: "programs",
+                theme: "green"
+            },
+            {
+                number: 9,
+                title: "9قياس أثر المسابقات والبرامج الاثرائية",
+                summary: "أدوات التقويم والاستبانات وتحليل النتائج لقياس الأثر التربوي والمهاري للبرامج الإثرائية والمسابقات على أداء الطالبات.",
+                url: "https://drive.google.com/drive/folders/1vXJ7tIIvFeNd0LuUcxY_FKJF892NXnOL",
+                category: "programs",
+                theme: "darkBlue"
+            },
+            {
+                number: 10,
+                title: "10المشاركة في المناسبات",
+                summary: "توثيق الفعاليات والمبادرات المدرسية في الأيام والمناسبات الوطنية والعالمية ذات الصلة بالإبداع والابتكار والموهبة.",
+                url: "https://drive.google.com/drive/folders/1kxRAGkArntiE17FgbYFpvFLm1ORw-XsT",
+                category: "programs",
+                theme: "purple"
+            },
+            {
+                number: 11,
+                title: "11الشراكة مع مركز الموهوبات",
+                summary: "أوجه التعاون والتنسيق المستمر مع مركز الموهوبات بإدارة التعليم بالمخواة لتبادل الخبرات وتنفيذ البرامج المشتركة.",
+                url: "https://drive.google.com/drive/folders/1jIYUwHCS87FfezaPZeCgzE0ua0r0uuhL",
+                category: "community",
+                theme: "turquoise"
+            },
+            {
+                number: 12,
+                title: "12اذاعات مسابقات منشورات متنوعة",
+                summary: "الإذاعات المدرسية الصباحية، المسابقات الثقافية، والمنشورات التوعوية والتصاميم الداعمة لنشر ثقافة الموهبة والإبداع.",
+                url: "https://drive.google.com/drive/folders/1RBaoi4uPWq7vfkoyMxhSjEfv8ycHshad",
+                category: "community",
+                theme: "green"
+            },
+            {
+                number: 13,
+                title: "13تعاميم واردة",
+                summary: "أرشيف التعاميم الوزارية والإدارية المنظمة لبرامج رعاية الموهوبات وآليات الترشح والمسابقات المعتمدة.",
+                url: "https://drive.google.com/drive/folders/1ko6sqG0yc2pFYzZGCfSYxFxizGIJct2J",
+                category: "community",
+                theme: "darkBlue"
+            },
+            {
+                number: 14,
+                title: "14التحفيز والتكريم",
+                summary: "توثيق مبادرات التكريم وشهادات الشكر والتقدير المقدمة للطالبات الموهوبات والفاعلات في برامج الموهبة بالمدرسة.",
+                url: "https://drive.google.com/drive/folders/1bdkgwm7N4dyv8GmIkmYkn9Q57BkcfH9d",
+                category: "community",
+                theme: "purple"
+            },
+            {
+                number: 15,
+                title: "15متابعة طالبة موهوبة",
+                summary: "خطط الرعاية الفردية وسجلات المتابعة المستمرة لتطور مستوى الطالبات الموهوبات أكاديميًا ومهاريًا.",
+                url: "https://drive.google.com/drive/folders/1TZkqsELOK4-pqi-5XMxBkUI9xd-xcrYP",
+                category: "community",
+                theme: "turquoise"
+            },
+            {
+                number: 16,
+                title: "16المواهب الخاصة",
+                summary: "حصر ورعاية الطالبات ذوات المواهب النوعية والمهارات الخاصة في المجالات الفنية والأدبية والتقنية والقيادية.",
+                url: "https://drive.google.com/drive/folders/10KyQ7pMX0_50oXqxLos_Ek_JXbcBT_EQ",
+                category: "community",
+                theme: "green"
+            }
+        ];
+
+        /**
+         * خريطة التنسيقات المتناغمة لكل لون من الألوان الأربعة المطلوبة:
+         * Dark Blue, Purple, Turquoise Blue, Green
+         */
+        const themeStyles = {
+            darkBlue: {
+                topBar: "from-[#0B1F3A] to-[#102A4C]",
+                badgeBg: "from-[#0B1F3A] to-[#102A4C]",
+                borderHover: "hover:border-[#102A4C]/40",
+                btnBg: "from-[#0B1F3A] to-[#102A4C] hover:from-[#102A4C] hover:to-[#4A1D6E]",
+                tagBg: "bg-[#0B1F3A]/10 text-[#0B1F3A]"
+            },
+            purple: {
+                topBar: "from-[#4A1D6E] to-[#6B2D9B]",
+                badgeBg: "from-[#4A1D6E] to-[#6B2D9B]",
+                borderHover: "hover:border-[#6B2D9B]/40",
+                btnBg: "from-[#4A1D6E] to-[#6B2D9B] hover:from-[#6B2D9B] hover:to-[#008B9E]",
+                tagBg: "bg-[#4A1D6E]/10 text-[#4A1D6E]"
+            },
+            turquoise: {
+                topBar: "from-[#008B9E] to-[#00B4D8]",
+                badgeBg: "from-[#008B9E] to-[#00B4D8]",
+                borderHover: "hover:border-[#008B9E]/40",
+                btnBg: "from-[#008B9E] to-[#00B4D8] hover:from-[#008B9E] hover:to-[#0F766E]",
+                tagBg: "bg-[#008B9E]/10 text-[#008B9E]"
+            },
+            green: {
+                topBar: "from-[#0F766E] to-[#10B981]",
+                badgeBg: "from-[#0F766E] to-[#10B981]",
+                borderHover: "hover:border-[#0F766E]/40",
+                btnBg: "from-[#0F766E] to-[#10B981] hover:from-[#0F766E] hover:to-[#102A4C]",
+                tagBg: "bg-[#0F766E]/10 text-[#0F766E]"
+            }
+        };
+
+        // عنصر حاوية البطاقات
+        const cardsContainer = document.getElementById('cardsContainer');
+
+        // عرض جميع البطاقات الـ 16 مرتبة
+        function renderCards() {
+            cardsContainer.innerHTML = portfolioFolders.map(folder => {
+                const style = themeStyles[folder.theme];
+                const formattedNumber = String(folder.number).padStart(2, '0');
+
+                return `
+                    <article id="folder-card-${folder.number}" 
+                             class="folder-card bg-white rounded-3xl border border-slate-200/80 ${style.borderHover} shadow-sm overflow-hidden flex flex-col justify-between group">
+                        
+                        <div>
+                            <!-- شريط علوي متدرج للبطاقة -->
+                            <div class="h-2 w-full bg-gradient-to-l ${style.topBar}"></div>
+
+                            <div class="p-6">
+                                <!-- رأس البطاقة: شارة الرقم + أيقونة المجلد -->
+                                <div class="flex items-center justify-between gap-3 mb-4">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-11 h-11 rounded-2xl bg-gradient-to-br ${style.badgeBg} text-white font-black text-base flex items-center justify-center shadow-md">
+                                            ${formattedNumber}
+                                        </span>
+                                        <span class="text-xs font-bold px-3 py-1 rounded-xl ${style.tagBg}">
+                                            القسم ${folder.number}
+                                        </span>
+                                    </div>
+
+                                    <div class="w-10 h-10 rounded-2xl bg-slate-50 text-slate-400 group-hover:text-brand-turquoise group-hover:bg-cyan-50/70 flex items-center justify-center transition-colors">
+                                        <!-- أيقونة مجلد Google Drive -->
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <!-- اسم المجلد الحرفي -->
+                                <h3 class="text-lg sm:text-xl font-extrabold text-brand-darkBlue leading-snug mb-3 group-hover:text-brand-purple transition-colors">
+                                    ${folder.title}
+                                </h3>
+
+                                <!-- النبذة المختصرة عن محتوى القسم -->
+                                <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed font-medium">
+                                    ${folder.summary}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- تذييل البطاقة وزر تصفح محتوى المجلد -->
+                        <div class="px-6 pb-6 pt-2">
+                            <a href="${folder.url}" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               aria-label="تصفح محتوى المجلد: ${folder.title}"
+                               class="w-full inline-flex items-center justify-between px-5 py-3.5 rounded-2xl font-bold text-sm text-white bg-gradient-to-l ${style.btnBg} shadow-md hover:shadow-lg transition-all duration-300">
+                                <span class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z" />
+                                    </svg>
+                                    <span>تصفح محتوى المجلد</span>
+                                </span>
+                                <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // التهيئة الأولية عند تحميل الصفحة
+        renderCards();
+    </script>
+</body>
+</html>
